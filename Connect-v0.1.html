@@ -1,0 +1,1640 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta charset="UTF-8"><title>Connect · 手机预览</title>
+<meta name="theme-color" content="#f6f8ff">
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}body{margin:0;color:#111931;font:15px -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;height:100dvh;overflow:hidden;background:radial-gradient(ellipse at 27% 26%,#dfeaff,transparent 53%),radial-gradient(ellipse at 80% 68%,#dfdbff,transparent 52%),#f1f5ff}button,textarea,input,select{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;padding:0}button:active{transform:scale(.975)}svg{vertical-align:middle}.row{display:flex;align-items:center;gap:10px}.between{display:flex;align-items:center;justify-content:space-between}.logo{font-size:23px;letter-spacing:-1px;font-weight:780;display:flex;align-items:center;gap:6px}.logo svg{color:#415fff}.desk{position:absolute;left:4vw;right:4vw;top:4vh}.desk small{font-size:14px;font-weight:500;margin-left:10px;letter-spacing:1px;color:#64718e}.desk button{background:#ffffffac;border-radius:99px;padding:11px 16px;font-size:14px}.device{width:413px;height:872px;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) scale(var(--z,1));border:10px solid #101116;border-radius:62px;box-shadow:0 0 0 2px #666873,0 0 0 4px #b7bac3,0 32px 62px -8px #1d23514a,0 9px 21px #16163426;background:#111;overflow:hidden}
+.screen{background:linear-gradient(166deg,#edf4ff,#f0efff 33%,#f7f8fb 67%);height:100%;border-radius:51px;display:flex;flex-direction:column;overflow:hidden;position:relative}#bar{padding:15px 29px 13px 36px;font-weight:650;font-size:16px;min-height:52px;position:relative}#bar:after{content:"";background:#000;width:115px;height:33px;border-radius:30px;position:absolute;left:50%;top:9px;transform:translateX(-50%)}
+main{flex:1;min-height:0;overflow:auto;padding:4px 20px 20px;scrollbar-width:none}main::-webkit-scrollbar{display:none}
+.hero{text-align:center;padding-top:21px}h1{font-size:27px;letter-spacing:-1px;margin:0 0 7px;line-height:1.3}small,.muted{font-size:13px;color:#727d95}.orb{margin:25px auto 18px;display:grid;place-items:center;width:126px;height:126px;border-radius:50%;background:radial-gradient(at 27% 12%,#f9ffff 0,transparent 20%),radial-gradient(at 30% 31%,#68eaff,transparent 47%),radial-gradient(at 70% 86%,#b897ff,transparent 45%),linear-gradient(135deg,#8daeff,#3048fa 60%,#8758ff);box-shadow:inset 3px 2px 7px #ffffffce,inset -3px -4px 7px #bac5ffbd,0 12px 24px #516aff59,0 0 0 10px #ffffff5e,0 0 0 11px #99aeff3d,0 0 0 22px #ffffff47;position:relative;color:white}.orb:after{content:'';position:absolute;width:256px;height:72px;border:1.5px solid #fff9;border-radius:100%;transform:rotate(-14deg);pointer-events:none}.modes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:23px 0}.modes button{border-radius:20px;padding:15px 0 13px;font-weight:600;background:#ffffffdf;box-shadow:0 4px 18px #254ea007}.modes svg{display:block;margin:0 auto 8px}h2{font-size:19px;margin:0}.card{padding:17px;border-radius:22px;background:white;text-align:left;margin:13px 0;width:100%;box-shadow:0 4px 18px #44558b0a}.ava{width:50px;height:50px;border-radius:50%;background:#e1eafe;display:grid;place-items:center;font-size:26px}.match{font-size:13px;line-height:1.65;background:#f1f5ff;color:#394d92;padding:12px;border-radius:13px;margin-top:12px}.nav{flex:none;display:flex;justify-content:space-around;background:#fff;padding:12px 8px 30px;box-shadow:0 -4px 25px #5b639407}.nav button{color:#7d8499;font-size:11px;min-width:60px}.nav svg{display:block;margin:0 auto 4px}.active{color:#395dfa!important}.screen:after{content:'';background:#101010;width:128px;height:5px;border-radius:9px;position:absolute;bottom:8px;left:50%;transform:translateX(-50%)}.primary{color:white;background:#405efa;border-radius:16px;padding:15px;font-weight:600;width:100%}textarea,input{border:1px solid #dce1ef;border-radius:16px;outline:none;padding:15px;width:100%;resize:none;margin:14px 0;background:#fff}textarea:focus,input:focus{border-color:#5878ff}p{line-height:1.7}.title{height:52px;display:flex;gap:12px;align-items:center;margin-bottom:16px}.title button{padding:6px}.nav button{position:relative}
+@media(max-width:640px){.device{width:100vw;height:100dvh;transform:none;top:0;left:0;border:none;border-radius:0;box-shadow:none}.screen{border-radius:0;padding-top:env(safe-area-inset-top)}#bar,.desk,.screen:after{display:none}.nav{padding-bottom:max(12px,env(safe-area-inset-bottom))}main{padding-top:15px}}
+</style>
+<script>const icons = {
+ "house": "<path d=\"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8\" />\n  <path d=\"M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\" />",
+ "compass": "<circle cx=\"12\" cy=\"12\" r=\"10\" />\n  <path d=\"m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z\" />",
+ "orbit": "<path d=\"M20.341 6.484A10 10 0 0 1 10.266 21.85\" />\n  <path d=\"M3.659 17.516A10 10 0 0 1 13.74 2.152\" />\n  <circle cx=\"12\" cy=\"12\" r=\"3\" />\n  <circle cx=\"19\" cy=\"5\" r=\"2\" />\n  <circle cx=\"5\" cy=\"19\" r=\"2\" />",
+ "messages-square": "<path d=\"M16 10a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 14.286V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z\" />\n  <path d=\"M20 9a2 2 0 0 1 2 2v10.286a.71.71 0 0 1-1.212.502l-2.202-2.202A2 2 0 0 0 17.172 19H10a2 2 0 0 1-2-2v-1\" />",
+ "message-circle": "<path d=\"M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719\" />",
+ "user-round": "<circle cx=\"12\" cy=\"8\" r=\"5\" />\n  <path d=\"M20 21a8 8 0 0 0-16 0\" />",
+ "users-round": "<path d=\"M18 21a8 8 0 0 0-16 0\" />\n  <circle cx=\"10\" cy=\"8\" r=\"5\" />\n  <path d=\"M22 20c0-3.37-2-6.5-4-8a5 5 0 0 0-.45-8.3\" />",
+ "bell": "<path d=\"M10.268 21a2 2 0 0 0 3.464 0\" />\n  <path d=\"M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326\" />",
+ "bookmark": "<path d=\"M17 3a2 2 0 0 1 2 2v15a1 1 0 0 1-1.496.868l-4.512-2.578a2 2 0 0 0-1.984 0l-4.512 2.578A1 1 0 0 1 5 20V5a2 2 0 0 1 2-2z\" />",
+ "settings-2": "<path d=\"M14 17H5\" />\n  <path d=\"M19 7h-9\" />\n  <circle cx=\"17\" cy=\"17\" r=\"3\" />\n  <circle cx=\"7\" cy=\"7\" r=\"3\" />",
+ "arrow-up-right": "<path d=\"M7 7h10v10\" />\n  <path d=\"M7 17 17 7\" />",
+ "arrow-up": "<path d=\"m5 12 7-7 7 7\" />\n  <path d=\"M12 19V5\" />",
+ "arrow-right": "<path d=\"M5 12h14\" />\n  <path d=\"m12 5 7 7-7 7\" />",
+ "arrow-left": "<path d=\"m12 19-7-7 7-7\" />\n  <path d=\"M19 12H5\" />",
+ "chevron-left": "<path d=\"m15 18-6-6 6-6\" />",
+ "chevron-right": "<path d=\"m9 18 6-6-6-6\" />",
+ "chevron-down": "<path d=\"m6 9 6 6 6-6\" />",
+ "mic": "<path d=\"M12 19v3\" />\n  <path d=\"M19 10v2a7 7 0 0 1-14 0v-2\" />\n  <rect x=\"9\" y=\"2\" width=\"6\" height=\"13\" rx=\"3\" />",
+ "audio-lines": "<path d=\"M2 10v3\" />\n  <path d=\"M6 6v11\" />\n  <path d=\"M10 3v18\" />\n  <path d=\"M14 8v7\" />\n  <path d=\"M18 5v13\" />\n  <path d=\"M22 10v3\" />",
+ "briefcase-business": "<path d=\"M12 12h.01\" />\n  <path d=\"M16 6V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2\" />\n  <path d=\"M22 13a18.15 18.15 0 0 1-20 0\" />\n  <rect width=\"20\" height=\"14\" x=\"2\" y=\"6\" rx=\"2\" />",
+ "handshake": "<path d=\"m11 17 2 2a1 1 0 1 0 3-3\" />\n  <path d=\"m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4\" />\n  <path d=\"m21 3 1 11h-2\" />\n  <path d=\"M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3\" />\n  <path d=\"M3 4h8\" />",
+ "heart": "<path d=\"M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5\" />",
+ "check": "<path d=\"M20 6 9 17l-5-5\" />",
+ "check-check": "<path d=\"M18 6 7 17l-5-5\" />\n  <path d=\"m22 10-7.5 7.5L13 16\" />",
+ "circle-check": "<circle cx=\"12\" cy=\"12\" r=\"10\" />\n  <path d=\"m16 9-5.5 5.5L8 12\" />",
+ "circle-check-big": "<path d=\"M21.801 10A10 10 0 1 1 17 3.335\" />\n  <path d=\"m9 11 3 3L22 4\" />",
+ "x": "<path d=\"M18 6 6 18\" />\n  <path d=\"m6 6 12 12\" />",
+ "sparkles": "<path d=\"M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z\" />\n  <path d=\"M20 2v4\" />\n  <path d=\"M22 4h-4\" />\n  <circle cx=\"4\" cy=\"20\" r=\"2\" />",
+ "keyboard": "<path d=\"M10 8h.01\" />\n  <path d=\"M12 12h.01\" />\n  <path d=\"M14 8h.01\" />\n  <path d=\"M16 12h.01\" />\n  <path d=\"M18 8h.01\" />\n  <path d=\"M6 8h.01\" />\n  <path d=\"M7 16h10\" />\n  <path d=\"M8 12h.01\" />\n  <rect width=\"20\" height=\"16\" x=\"2\" y=\"4\" rx=\"2\" />",
+ "rotate-ccw": "<path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\" />\n  <path d=\"M3 3v5h5\" />",
+ "maximize": "<path d=\"M8 3H5a2 2 0 0 0-2 2v3\" />\n  <path d=\"M21 8V5a2 2 0 0 0-2-2h-3\" />\n  <path d=\"M3 16v3a2 2 0 0 0 2 2h3\" />\n  <path d=\"M16 21h3a2 2 0 0 0 2-2v-3\" />",
+ "minimize": "<path d=\"M8 3v3a2 2 0 0 1-2 2H3\" />\n  <path d=\"M21 8h-3a2 2 0 0 1-2-2V3\" />\n  <path d=\"M3 16h3a2 2 0 0 1 2 2v3\" />\n  <path d=\"M16 21v-3a2 2 0 0 1 2-2h3\" />",
+ "smartphone": "<rect x=\"6\" y=\"2\" width=\"12\" height=\"20\" rx=\"2\" ry=\"2\" />\n  <path d=\"M12 18h.01\" />",
+ "monitor": "<rect width=\"20\" height=\"14\" x=\"2\" y=\"3\" rx=\"2\" />\n  <line x1=\"8\" x2=\"16\" y1=\"21\" y2=\"21\" />\n  <line x1=\"12\" x2=\"12\" y1=\"17\" y2=\"21\" />",
+ "search": "<path d=\"m21 21-4.34-4.34\" />\n  <circle cx=\"11\" cy=\"11\" r=\"8\" />",
+ "plus": "<path d=\"M5 12h14\" />\n  <path d=\"M12 5v14\" />",
+ "pencil": "<path d=\"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z\" />\n  <path d=\"m15 5 4 4\" />",
+ "trash-2": "<path d=\"M10 11v6\" />\n  <path d=\"M14 11v6\" />\n  <path d=\"M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6\" />\n  <path d=\"M3 6h18\" />\n  <path d=\"M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2\" />",
+ "shield-check": "<path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\" />\n  <path d=\"m9 12 2 2 4-4\" />",
+ "lock-keyhole": "<circle cx=\"12\" cy=\"16\" r=\"1\" />\n  <rect x=\"3\" y=\"10\" width=\"18\" height=\"12\" rx=\"2\" />\n  <path d=\"M7 10V7a5 5 0 0 1 10 0v3\" />",
+ "map-pin": "<path d=\"M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0\" />\n  <circle cx=\"12\" cy=\"10\" r=\"3\" />",
+ "eye": "<path d=\"M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0\" />\n  <circle cx=\"12\" cy=\"12\" r=\"3\" />",
+ "eye-off": "<path d=\"M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.8 10.8 0 0 1-1.444 2.49\" />\n  <path d=\"M14.084 14.158a3 3 0 0 1-4.242-4.242\" />\n  <path d=\"M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143\" />\n  <path d=\"m2 2 20 20\" />",
+ "share-2": "<circle cx=\"18\" cy=\"5\" r=\"3\" />\n  <circle cx=\"6\" cy=\"12\" r=\"3\" />\n  <circle cx=\"18\" cy=\"19\" r=\"3\" />\n  <line x1=\"8.59\" x2=\"15.42\" y1=\"13.51\" y2=\"17.49\" />\n  <line x1=\"15.41\" x2=\"8.59\" y1=\"6.51\" y2=\"10.49\" />",
+ "ellipsis": "<circle cx=\"12\" cy=\"12\" r=\"1\" />\n  <circle cx=\"19\" cy=\"12\" r=\"1\" />\n  <circle cx=\"5\" cy=\"12\" r=\"1\" />",
+ "circle-user-round": "<path d=\"M17.925 20.056a6 6 0 0 0-11.851.001\" />\n  <circle cx=\"12\" cy=\"11\" r=\"4\" />\n  <circle cx=\"12\" cy=\"12\" r=\"10\" />",
+ "send": "<path d=\"M10.03 15.76a3 3 0 0 0-1.8-1.8l-5.71-2.08a1 1 0 0 1 .1-1.8l17-7a1 1 0 0 1 1.3 1.3l-7 17a1 1 0 0 1-1.86-.04z\" />\n  <path d=\"M20.7 3.3 9.34 14.66\" />",
+ "ruler": "<path d=\"M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z\" />\n  <path d=\"m14.5 12.5 2-2\" />\n  <path d=\"m11.5 9.5 2-2\" />\n  <path d=\"m8.5 6.5 2-2\" />\n  <path d=\"m17.5 15.5 2-2\" />",
+ "copy": "<rect width=\"14\" height=\"14\" x=\"8\" y=\"8\" rx=\"2\" ry=\"2\" />\n  <path d=\"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2\" />",
+ "badge-check": "<path d=\"M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76\" />\n  <path d=\"m16 9-5.5 5.5L8 12\" />",
+ "ban": "<circle cx=\"12\" cy=\"12\" r=\"10\" />\n  <path d=\"M4.929 4.929 19.07 19.071\" />",
+ "flag": "<path d=\"M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.333 2q2 0 3.067-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.528\" />",
+ "pause": "<rect x=\"14\" y=\"3\" width=\"5\" height=\"18\" rx=\"1\" />\n  <rect x=\"5\" y=\"3\" width=\"5\" height=\"18\" rx=\"1\" />",
+ "play": "<path d=\"M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z\" />",
+ "link-2": "<path d=\"M9 17H7A5 5 0 0 1 7 7h2\" />\n  <path d=\"M15 7h2a5 5 0 1 1 0 10h-2\" />\n  <line x1=\"8\" x2=\"16\" y1=\"12\" y2=\"12\" />",
+ "audio-waveform": "<path d=\"M2 13a2 2 0 0 0 2-2V7a2 2 0 0 1 4 0v13a2 2 0 0 0 4 0V4a2 2 0 0 1 4 0v13a2 2 0 0 0 4 0v-4a2 2 0 0 1 2-2\" />",
+ "clock-3": "<circle cx=\"12\" cy=\"12\" r=\"10\" />\n  <path d=\"M12 6v6h4\" />",
+ "layers": "<path d=\"M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z\" />\n  <path d=\"M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12\" />\n  <path d=\"M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17\" />",
+ "funnel": "<path d=\"M10 20a1 1 0 0 0 .553.895l2 1A1 1 0 0 0 14 21v-7a2 2 0 0 1 .517-1.341L21.74 4.67A1 1 0 0 0 21 3H3a1 1 0 0 0-.742 1.67l7.225 7.989A2 2 0 0 1 10 14z\" />",
+ "sliders-horizontal": "<path d=\"M10 5H3\" />\n  <path d=\"M12 19H3\" />\n  <path d=\"M14 3v4\" />\n  <path d=\"M16 17v4\" />\n  <path d=\"M21 12h-9\" />\n  <path d=\"M21 19h-5\" />\n  <path d=\"M21 5h-7\" />\n  <path d=\"M8 10v4\" />\n  <path d=\"M8 12H3\" />",
+ "info": "<circle cx=\"12\" cy=\"12\" r=\"10\" />\n  <path d=\"M12 16v-4\" />\n  <path d=\"M12 8h.01\" />",
+ "image": "<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\" ry=\"2\" />\n  <circle cx=\"9\" cy=\"9\" r=\"2\" />\n  <path d=\"m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21\" />",
+ "coffee": "<path d=\"M10 2v2\" />\n  <path d=\"M14 2v2\" />\n  <path d=\"M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1\" />\n  <path d=\"M6 2v2\" />",
+ "heart-handshake": "<path d=\"M19.414 14.414C21 12.828 22 11.5 22 9.5a5.5 5.5 0 0 0-9.591-3.676.6.6 0 0 1-.818.001A5.5 5.5 0 0 0 2 9.5c0 2.3 1.5 4 3 5.5l5.535 5.362a2 2 0 0 0 2.879.052 2.12 2.12 0 0 0-.004-3 2.124 2.124 0 1 0 3-3 2.124 2.124 0 0 0 3.004 0 2 2 0 0 0 0-2.828l-1.881-1.882a2.41 2.41 0 0 0-3.409 0l-1.71 1.71a2 2 0 0 1-2.828 0 2 2 0 0 1 0-2.828l2.823-2.762\" />",
+ "focus": "<circle cx=\"12\" cy=\"12\" r=\"3\" />\n  <path d=\"M3 7V5a2 2 0 0 1 2-2h2\" />\n  <path d=\"M17 3h2a2 2 0 0 1 2 2v2\" />\n  <path d=\"M21 17v2a2 2 0 0 1-2 2h-2\" />\n  <path d=\"M7 21H5a2 2 0 0 1-2-2v-2\" />",
+ "smile": "<path d=\"M15 10V9\" />\n  <path d=\"M16.472 15a6 6 0 0 1-8.943 0\" />\n  <path d=\"M9 10V9\" />\n  <circle cx=\"12\" cy=\"12\" r=\"10\" />",
+ "refresh-cw": "<path d=\"M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8\" />\n  <path d=\"M21 3v5h-5\" />\n  <path d=\"M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16\" />\n  <path d=\"M8 16H3v5\" />",
+ "square-pen": "<path d=\"M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7\" />\n  <path d=\"M18.375 2.625a1 1 0 0 1 3 3l-9.013 9.014a2 2 0 0 1-.853.505l-2.873.84a.5.5 0 0 1-.62-.62l.84-2.873a2 2 0 0 1 .506-.852z\" />",
+ "user-round-plus": "<path d=\"M2 21a8 8 0 0 1 13.292-6\" />\n  <circle cx=\"10\" cy=\"8\" r=\"5\" />\n  <path d=\"M19 16v6\" />\n  <path d=\"M22 19h-6\" />",
+ "menu": "<path d=\"M4 5h16\" />\n  <path d=\"M4 12h16\" />\n  <path d=\"M4 19h16\" />",
+ "list-filter": "<path d=\"M2 5h20\" />\n  <path d=\"M6 12h12\" />\n  <path d=\"M9 19h6\" />",
+ "volume-2": "<path d=\"M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z\" />\n  <path d=\"M16 9a5 5 0 0 1 0 6\" />\n  <path d=\"M19.364 18.364a9 9 0 0 0 0-12.728\" />",
+ "dot": "<circle cx=\"12\" cy=\"12\" r=\"1\" />",
+ "log-out": "<path d=\"m16 17 5-5-5-5\" />\n  <path d=\"M21 12H9\" />\n  <path d=\"M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4\" />",
+ "circle-help": "<circle cx=\"12\" cy=\"12\" r=\"10\" />\n  <path d=\"M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5\" />\n  <path d=\"M12 17h.01\" />"
+};
+</script>
+<style>#phoneqr {
+  position: absolute;
+  left: calc(50% + min(28vw, 320px));
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  border-radius: 22px;
+  gap: 6px;
+  padding: 12px 16px 22px;
+  background: #ffffffac;
+  box-shadow: 0 12px 30px #3d4a830a;
+}
+#phoneqr img {
+  width: 144px;
+  border-radius: 14px;
+  margin-bottom: 3px;
+}
+#phoneqr b {
+  font-size: 16px;
+}
+#phoneqr small {
+  font-size: 12px;
+}
+@media (max-width: 950px) {
+  #phoneqr {
+    display: none;
+  }
+  .desk small {
+    display: none;
+  }
+}
+@media (min-width: 641px) and (max-width: 790px) {
+  .desk {
+    left: 2vw;
+    right: 2vw;
+  }
+  .desk .logo {
+    font-size: 17px;
+  }
+}
+
+[hidden] {
+  display: none !important;
+}
+body {
+  font-family:
+    -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei",
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+button {
+  transition:
+    background 0.17s,
+    color 0.17s,
+    transform 0.16s;
+}
+button:focus-visible {
+  outline: 3px solid #6380ef;
+  outline-offset: 3px;
+}
+svg {
+  flex-shrink: 0;
+}
+button svg {
+  pointer-events: none;
+}
+button small {
+  display: block;
+  margin-top: 3px;
+}
+button:disabled {
+  opacity: 0.55;
+}
+.screen {
+  background:
+    radial-gradient(ellipse at 48% 29%, #d0deff6e, transparent 31%),
+    linear-gradient(157deg, #eff7ff 3%, #e9edff 29%, #f2f0ff 44%, #f5f7fc 65%);
+}
+.screen:has(.sub) {
+  background: linear-gradient(153deg, #ebf2ff, #f6f7fd 62%);
+}
+.desk {
+  pointer-events: none;
+}
+.desk button {
+  pointer-events: auto;
+}
+.logo {
+  font-weight: 760;
+}
+.hero {
+  position: relative;
+  padding-top: 25px;
+}
+.hero h1 {
+  font-size: 28px;
+  margin-bottom: 8px;
+}
+.hero small {
+  color: #647290;
+  font-size: 14px;
+}
+.hero .orb {
+  margin: 30px auto 26px;
+  width: 131px;
+  height: 131px;
+  isolation: isolate;
+  transform: translateZ(0);
+  background:
+    radial-gradient(ellipse at 21% 22%, #fbffffc2, transparent 31%),
+    radial-gradient(ellipse at 26% 44%, #68eaff, transparent 44%),
+    radial-gradient(ellipse at 61% 37%, #4a5bff, transparent 55%),
+    radial-gradient(ellipse at 81% 78%, #ab7fff, transparent 54%), #4566f6;
+  box-shadow:
+    inset 4px 2px 8px #ffffffea,
+    inset -3px -4px 9px #bac5ffbd,
+    0 10px 36px #5062ff62,
+    0 0 0 12px #ffffff46,
+    0 0 0 13px #a69fff39,
+    0 0 0 22px #ffffff37;
+}
+.orb:before {
+  content: "";
+  position: absolute;
+  inset: 2px;
+  border-radius: 50%;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      ellipse 100% 69% at 18% 5%,
+      #fff4 0%,
+      #dbffff2e 59%,
+      transparent 60%
+    ),
+    radial-gradient(
+      ellipse 100% 97% at 80% 108%,
+      #fff5 0%,
+      #f3e2ff3b 54%,
+      transparent 55%
+    );
+  box-shadow: inset 0 -4px 8px #fff7;
+  animation: turn 16s linear infinite;
+}
+.orb:after {
+  border-color: #ffffffad;
+  transform: rotate(-13deg);
+  width: 266px;
+  height: 77px;
+  box-shadow: 0px 3px 15px #8796e516;
+}
+.orb svg {
+  position: relative;
+  filter: drop-shadow(0 2px 6px #1a3d8d44);
+}
+.orb svg path {
+  animation: beat 1.8s ease-in-out infinite;
+  transform-origin: center;
+}
+.orb svg path:nth-child(2n) {
+  animation-delay: 0.43s;
+}
+.orb svg path:nth-child(3n) {
+  animation-delay: 0.93s;
+}
+.hero:before,
+.hero:after {
+  content: "";
+  position: absolute;
+  top: 46%;
+  left: 13%;
+  background: #fff;
+  width: 5px;
+  height: 5px;
+  box-shadow:
+    14px -24px 0 1px #fff,
+    15px 57px 0 2px #879dff,
+    -7px 38px 0 0 #adcaff,
+    18px 59px 9px 3px #6990ff50;
+  border-radius: 50%;
+  pointer-events: none;
+}
+.hero:after {
+  left: auto;
+  right: 15%;
+  transform: rotate(165deg);
+  top: 56%;
+}
+@keyframes turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes beat {
+  0%,
+  100% {
+    transform: scaleY(0.77);
+  }
+  50% {
+    transform: scaleY(1.04);
+  }
+}
+.modes {
+  gap: 11px;
+  margin: 22px 0 25px;
+}
+.modes button {
+  border: 1px solid #fff;
+  background: linear-gradient(135deg, #fff, #ffffffbd);
+  padding: 16px 0 14px;
+  color: #242e49;
+  box-shadow: 0 4px 12px #5258a007;
+}
+.modes svg {
+  fill: #4267ff1c;
+  filter: drop-shadow(0 3px 4px #6176ff30);
+}
+.modes button:nth-child(2) svg {
+  fill: #9574fb22;
+}
+.modes button:nth-child(3) svg {
+  fill: #ff789138;
+}
+.card {
+  border: 1px solid #fff;
+  overflow-wrap: anywhere;
+  box-shadow: 0 5px 24px #343b7b09;
+}
+.card.person {
+  padding: 16px;
+  margin-bottom: 2px;
+}
+.grow {
+  flex: 1;
+  min-width: 0;
+}
+.name {
+  display: block;
+  font-size: 17px;
+  margin-bottom: 4px;
+}
+.name + small {
+  font-size: 12px;
+}
+.badge {
+  padding: 6px 10px;
+  font-size: 12px;
+  border-radius: 99px;
+  font-weight: 550;
+  white-space: nowrap;
+}
+.taglist {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+  margin-top: 13px;
+}
+.taglist span {
+  color: #505b73;
+  background: #f3f5f9;
+  padding: 5px 9px;
+  font-size: 12px;
+  border-radius: 7px;
+}
+.match {
+  padding: 11px 10px 11px 11px;
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  text-align: left;
+  color: #354b84;
+  background: linear-gradient(115deg, #eef4ff, #f4f2ff);
+}
+.match svg {
+  margin-top: 2px;
+  color: #586bee;
+}
+.match svg:last-child {
+  margin-left: auto;
+  align-self: center;
+}
+.nav {
+  border-top: 1px solid #eff0f6;
+  background: #fffffffb;
+}
+.nav .active {
+  font-weight: 650;
+}
+.nav .active svg {
+  fill: #4969fe22;
+  stroke-width: 2.25;
+}
+.page {
+  margin: 14px 0 20px;
+}
+.page h1 {
+  margin: 0;
+}
+.title {
+  margin: 0 0 8px;
+  gap: 4px;
+}
+.title button {
+  margin-left: -9px;
+}
+.title h2 {
+  font-size: 18px;
+}
+.sub {
+  padding-bottom: max(32px, env(safe-area-inset-bottom));
+  overflow-wrap: anywhere;
+}
+.primary,
+.secondary,
+.quiet,
+.smallbtn,
+.link,
+.strong {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  justify-content: center;
+}
+.primary {
+  background: linear-gradient(106deg, #3b68f5, #6355f4);
+  box-shadow: 0 8px 19px #5168f628;
+  font-size: 16px;
+}
+.secondary {
+  background: #eef2ff;
+  border-radius: 15px;
+  color: #365fee;
+  width: 100%;
+  font-weight: 600;
+  padding: 13px;
+}
+.quiet {
+  display: block;
+  text-align: center;
+  padding: 15px;
+  color: #6b728c;
+  width: 100%;
+}
+.smallbtn {
+  font-size: 13px;
+  background: #fff;
+  border-radius: 25px;
+  padding: 9px 13px;
+  color: #374769;
+}
+.link {
+  font-size: 13px;
+  color: #3f5be4;
+  font-weight: 550;
+}
+.filters {
+  display: flex;
+  gap: 7px;
+  margin: 12px 0 21px;
+}
+.filters button {
+  flex: 1;
+  padding: 10px 0;
+  font-size: 14px;
+  color: #535e77;
+  background: #fff;
+  border-radius: 14px;
+}
+.filters .picked {
+  background: #293554;
+  color: white;
+}
+.filters button:hover,
+.smallbtn:hover,
+.secondary:hover {
+  box-shadow: inset 0 0 0 1px #6e89f866;
+}
+.ellipsis {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+  text-align: left;
+}
+.grow .ellipsis {
+  margin-top: 8px;
+}
+.blank {
+  padding: 27px 19px;
+  text-align: center;
+}
+.blank h2 {
+  margin-top: 12px;
+}
+.fav svg {
+  fill: #5167ff;
+}
+.menu {
+  min-width: 30px;
+  min-height: 37px;
+}
+.reasons b {
+  color: #3859cd;
+  font-size: 14px;
+}
+.reasons p {
+  margin: 6px 0 16px;
+  font-size: 14px;
+}
+.reasons p:last-child {
+  margin-bottom: 0;
+}
+.reasons b:nth-of-type(3) {
+  color: #a26c28;
+}
+.sub > .card + h2 {
+  margin: 24px 0 12px;
+}
+.actions {
+  position: sticky;
+  bottom: -21px;
+  padding: 8px 0 3px;
+}
+.steps {
+  display: flex;
+  gap: 6px;
+  margin: 4px 0 29px;
+}
+.steps span {
+  flex: 1;
+  border-top: 3px solid #dae1f0;
+  padding-top: 9px;
+  font-size: 12px;
+  color: #68738e;
+}
+.steps .done {
+  color: #3c5ee9;
+  border-color: #4d6dfc;
+}
+.notice {
+  display: flex;
+  gap: 7px;
+  align-items: flex-start;
+  margin: 15px 0 21px;
+  color: #66738c;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.notice svg {
+  flex: none;
+  margin-top: 2px;
+}
+.sub h1 {
+  font-size: 25px;
+}
+.sub p.muted {
+  font-size: 14px;
+}
+.inputcard textarea {
+  background: none;
+  border: none;
+  box-shadow: none;
+  margin: 0 0 12px;
+  padding: 0;
+}
+.inputcard .smallbtn {
+  background: #f0f3fd;
+  color: #3b5bd3;
+}
+.adult {
+  display: flex;
+  align-items: center;
+  font-size: 13px;
+  gap: 9px;
+  margin-top: 12px;
+  padding: 8px 0;
+}
+.adult input {
+  width: 19px;
+  height: 19px;
+  margin: 0;
+  accent-color: #4663f2;
+}
+textarea,
+input {
+  font-size: 16px;
+  line-height: 1.55;
+}
+textarea::placeholder,
+input::placeholder {
+  color: #919ab1;
+}
+#voiceTip {
+  line-height: 1.6;
+  color: #495d99;
+}
+.bubble {
+  background: #4d68ef;
+  color: white;
+  padding: 14px 18px;
+  line-height: 1.65;
+  border-radius: 18px 18px 4px 18px;
+  margin-left: 20px;
+  font-size: 14px;
+}
+.question {
+  font-size: 17px;
+  font-weight: 580;
+  margin-bottom: 0;
+}
+.field {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  margin: 12px 0;
+}
+.field input,
+.field textarea {
+  margin: 7px 0 5px;
+  font-weight: 400;
+  display: block;
+}
+.form .field {
+  margin: 0 0 16px;
+}
+.form .field input,
+.form .field textarea {
+  font-size: 15px;
+  border: none;
+  background: #f4f6fb;
+  padding: 11px;
+}
+.form .filters button:not(.picked) {
+  background: #f4f6fb;
+}
+.form .filters {
+  margin: 0;
+}
+#toast {
+  position: absolute;
+  z-index: 5;
+  bottom: 105px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #18223de8;
+  color: white;
+  padding: 13px 19px;
+  line-height: 1.5;
+  border-radius: 17px;
+  font-size: 14px;
+  width: max-content;
+  max-width: 88%;
+  text-align: center;
+  pointer-events: none;
+}
+#layer.open {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  z-index: 4;
+}
+.scrim {
+  position: absolute;
+  inset: 0;
+  background: #16234555;
+  backdrop-filter: blur(3px);
+}
+.sheet {
+  position: relative;
+  background: white;
+  padding: 14px 23px max(35px, env(safe-area-inset-bottom));
+  border-radius: 28px 28px 0 0;
+  width: 100%;
+  max-height: 85%;
+  overflow: auto;
+}
+.sheet h2 {
+  margin: 10px 0;
+}
+.handle {
+  width: 40px;
+  height: 5px;
+  border-radius: 20px;
+  background: #e2e6ee;
+  margin: 0 auto 18px;
+}
+.danger {
+  color: #d4435d;
+}
+.thread {
+  display: flex;
+  flex-direction: column;
+}
+.chatnote {
+  text-align: center;
+  font-size: 12px;
+  color: #788299;
+  margin: 5px auto 18px;
+}
+#log {
+  flex: 1;
+  min-height: 80px;
+  overflow: auto;
+  scrollbar-width: none;
+}
+.line {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  margin-bottom: 14px;
+}
+.line > div {
+  padding: 12px 14px;
+  line-height: 1.65;
+  border-radius: 4px 17px 17px;
+  max-width: 80%;
+  background: white;
+}
+.line.me {
+  justify-content: end;
+}
+.line.me > div {
+  background: #4964f5;
+  color: white;
+  border-radius: 17px 4px 17px 17px;
+}
+.compose input {
+  margin-bottom: 8px;
+}
+.send {
+  flex: none;
+  color: #fff;
+  background: #4567ed;
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+}
+.strong {
+  font-weight: 600;
+}
+.mini {
+  padding: 15px;
+}
+.editrow {
+  color: #626f89;
+  font-size: 14px;
+  gap: 14px;
+  width: 100%;
+  padding: 10px 0 5px;
+}
+.toggle {
+  background: #f2f2f7;
+  color: #7a8497;
+  font-size: 12px;
+  padding: 6px 10px;
+  border-radius: 22px;
+}
+.toggle.on {
+  background: #e7f8f1;
+  color: #188263;
+}
+.toggle:before {
+  display: inline-block;
+  content: "";
+  border-radius: 50%;
+  width: 6px;
+  height: 6px;
+  background: currentColor;
+  margin-right: 5px;
+  vertical-align: middle;
+}
+@media (max-width: 640px) {
+  .hero {
+    padding-top: 18px;
+  }
+  .page {
+    margin-top: 5px;
+  }
+  main {
+    padding-top: 12px;
+  }
+  .nav {
+    padding-top: 11px;
+  }
+  .screen {
+    max-width: none;
+  }
+}
+@media (max-height: 785px) and (max-width: 640px) {
+  .hero .orb {
+    width: 108px;
+    height: 108px;
+    margin: 24px auto 20px;
+  }
+  .hero h1 {
+    font-size: 24px;
+  }
+  .hero {
+    padding-top: 11px;
+  }
+  .modes {
+    margin: 16px 0;
+  }
+  .modes button {
+    padding: 12px 0;
+  }
+  .modes svg {
+    width: 25px;
+    height: 25px;
+  }
+  .nav {
+    padding-top: 9px;
+  }
+  .card.person {
+    margin-top: 9px;
+  }
+}
+@media (max-width: 365px) {
+  main {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+  .hero small {
+    font-size: 12px;
+  }
+  .card.person {
+    padding: 12px;
+  }
+  .taglist span {
+    font-size: 11px;
+  }
+  .hero .orb:after {
+    width: 219px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+</style></head><body>
+<div class="desk between"><div class="logo"><span class="mark"></span>Connect <small>手机预览</small></div><button id="reset">重新体验</button></div>
+<div class="device"><div class="screen">
+<div class="between" id="bar">9:41<svg width="70" height="16" viewBox="0 0 70 16"><path d="M0 14v-4h3v4zm5 0V8h3v6zm5 0V5h3v9zm5 0V2h3v12zM22 5q9-9 18 0l-2 2q-7-7-14 0zm3 3q6-6 12 0l-2 2q-4-4-8 0zm3.3 3q3-3 5.4 0L31 14z"/><rect x="44" y="2" width="23" height="12" rx="3" stroke="#888" fill="none"/><rect x="46" y="4" width="19" height="8" rx="1.6"/><rect x="68" y="6" width="1.7" height="4" rx="1"/></svg></div>
+<main id="view"></main><div class="nav" id="nav"></div><div id="layer"></div></div></div>
+<script>
+const $=q=>document.querySelector(q),view=$('#view'),nav=$('#nav'),layer=$('#layer');
+const fit=()=>document.body.style.setProperty('--z',Math.min((innerHeight-44)/872,(innerWidth-40)/413,1.15));onresize=fit;fit();
+const icon=(n,s=22,c='currentColor',w=1.85)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[n]||''}</svg>`;
+const logo='<svg width="31" height="31" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="4.8" stroke-linecap="round"><path d="M12 12 8 16a7 7 0 0 0 10 10l5-5"/><path d="M20 20l4-4A7 7 0 0 0 14 6l-5 5" transform="translate(0 -1)" opacity=".78"/></svg>';$('.mark').innerHTML=logo;
+const scenes=['找工作','找合伙人','找伴侣'],symbols=['briefcase-business','handshake','heart'],colors=['#406dfa','#8c62f4','#f26085'];
+const modes=()=>'<div class="modes">'+scenes.map((s,i)=>`<button onclick="begin(${i})">${icon(symbols[i],30,colors[i],2.2)}${s}</button>`).join('')+'</div>';
+const header=(s,b='go(0)')=>`<div class="title"><button aria-label="返回" onclick="${b}">${icon('chevron-left')}</button><h2>${s}</h2></div>`;
+const hero=()=>`<div class="hero"><h1>今天，想遇见谁？</h1><small>说说你的经历和期待，AI 帮你双向匹配</small><button class="orb" aria-label="介绍自己" onclick="begin(1,true)">${icon('audio-lines',57,'white',1.8)}</button><button style="font-size:14px;font-weight:600" onclick="begin(1,true)">语音介绍</button>　<button style="font-size:14px;color:#69728c" onclick="begin(1)">${icon('keyboard',16)} 文字输入</button></div>`;
+const tabs=(i)=>nav.innerHTML=['首页','发现','消息','我的'].map((name,n)=>`<button onclick="go(${n})" class="${n===i?'active':''}">${icon(['house','compass','message-circle','user-round'][n],24)}${name}</button>`).join('');
+const topbar=()=>`<div class="between" style="height:44px"><div class="logo">${logo}Connect</div><button aria-label="消息通知" onclick="go(2)">${icon('bell',23)}</button></div>`;
+</script>
+<script>const demo = [
+  {
+    name: "周妍",
+    title: "产品负责人",
+    city: "杭州",
+    s: 0,
+    offer:
+      "我们有一款面向小团队的 AI 工具，想找能独立做用户访谈和转化的增长运营。",
+    need: "增长运营 · 全职",
+    tags: ["用户增长", "远程办公", "20–28K"],
+    key: /增长|运营|访谈|社群|转化|产品/,
+    trait: "远程",
+    ask: "你最希望我在入职的第一个月解决哪个增长问题？",
+    gap: "试用期的考核方式",
+    reply: "我们想先弄清楚新用户为什么没有留下来。你通常会怎样做第一轮访谈？",
+  },
+  {
+    name: "林远",
+    title: "AI 产品创始人",
+    city: "上海",
+    s: 1,
+    offer:
+      "做了一款 AI 访谈工具，已有可用原型。想找一位擅长用户增长的搭档，先远程试两周。",
+    need: "找增长合伙人",
+    tags: ["AI 应用", "远程协作", "每周 8 小时"],
+    key: /运营|用户|访谈|增长|推广|转化|市场|社群/,
+    trait: "远程",
+    ask: "我想了解一下你的 AI 访谈工具。能先看个演示，一起定两周的试做目标吗？",
+    gap: "试做期间的费用和成果归属",
+    reply:
+      "当然。原型能把访谈自动整理成用户需求。我们可以先约 20 分钟看演示，你周三晚上方便吗？",
+  },
+  {
+    name: "小满",
+    title: "周末徒步爱好者",
+    city: "上海",
+    s: 2,
+    offer:
+      "喜欢摄影、徒步和逛独立书店。期待一段认真、稳定的关系，愿意从聊彼此的日常开始。",
+    need: "期待稳定关系",
+    tags: ["摄影", "徒步", "慢生活"],
+    key: /徒步|摄影|书|散步|慢生活|稳定|户外/,
+    trait: "上海",
+    ask: "你最近走过哪条特别喜欢的徒步路线？",
+    gap: "彼此习惯的联系频率",
+    reply: "最近沿着苏州河走了一段，傍晚很好看。你更喜欢城市散步还是山里徒步？",
+  },
+  {
+    name: "顾辰",
+    title: "技术负责人",
+    city: "上海",
+    s: 0,
+    offer:
+      "我们在搭建一支线下协作的产品小队，招聘能从前端到接口独立交付的工程师。",
+    need: "全栈工程师 · 全职",
+    tags: ["全栈开发", "上海坐班", "25–35K"],
+    key: /开发|编程|技术|前端|工程|后端|代码|全栈/,
+    trait: "线下",
+    ask: "这个岗位第一阶段需要交付什么？",
+    gap: "到岗日期和技术栈",
+    reply: "首月主要做一个可用的移动端原型。你之前用什么技术做过类似的项目？",
+  },
+  {
+    name: "沈知夏",
+    title: "独立产品设计师",
+    city: "杭州",
+    s: 1,
+    offer:
+      "手上有一组独立创作者客户，希望与技术搭档一起做内容工具，每周在杭州碰一次面。",
+    need: "找技术合伙人",
+    tags: ["产品设计", "线下协作", "创作工具"],
+    key: /开发|代码|编程|前端|技术|程序|工程|后端/,
+    trait: "线下",
+    ask: "现有创作者最常重复的工作是哪一步？可以一起定一个最小原型吗？",
+    gap: "线下面谈的时间与分工",
+    reply: "他们最想省下多平台排版的时间。要不要先各自带一个参考产品聊聊？",
+  },
+  {
+    name: "阿禾",
+    title: "下班后去听现场",
+    city: "杭州",
+    s: 2,
+    offer:
+      "喜欢做饭、跑步和小型音乐现场。希望认真交往，也希望彼此保留独处的时间。",
+    need: "先从朋友做起",
+    tags: ["音乐", "跑步", "烹饪"],
+    key: /音乐|演出|做饭|烹饪|跑步|运动|独处/,
+    trait: "杭州",
+    ask: "你最近听到过让你印象深刻的现场吗？",
+    gap: "长期生活的城市",
+    reply: "上周听了一场小型爵士乐演出。你平常听什么类型的音乐？",
+  },
+];
+const examples = [
+  "我做了 5 年用户增长，独立运营过一个付费社群，想找一份能远程办公的增长工作。",
+  "我做了 5 年运营，拿到过前 100 位付费用户。想找有 AI 原型的技术搭档，每周能投入 8 小时，先远程试两周。",
+  "我在上海，喜欢周末徒步和拍照，想认识认真交往、也尊重彼此生活节奏的人。",
+];
+const fields = ["求职方向", "合作目标", "关系期待"],
+  initial = () => ({
+    profile: { name: "小舟", intro: "" },
+    cards: [null, null, null],
+    favorites: [],
+    threads: {},
+    blocked: [],
+    reports: [],
+    last: 1,
+  });
+const key = "connect:v2";
+let data;
+try {
+  data = JSON.parse(localStorage.getItem(key)) || initial();
+} catch {
+  data = initial();
+}
+function save() {
+  try {
+    localStorage.setItem(key, JSON.stringify(data));
+  } catch {
+    toast("当前浏览器不允许存储，刷新后会丢失改动");
+  }
+}
+const esc = (s) =>
+  String(s ?? "").replace(
+    /[&<>"']/g,
+    (x) =>
+      ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "'": "&#39;", '"': "&quot;" })[
+        x
+      ],
+  );
+const button = (text, action, cls = "primary") =>
+  `<button class="${cls}" onclick="${action}">${text}</button>`;
+const title = (t, more = "") =>
+  `<div class="between page"><h1>${t}</h1>${more}</div>`;
+const field = (title, name, value, ph = "", rows = 0, n = 150) =>
+  `<label class="field">${title}${rows ? `<textarea id="${name}" maxlength="${n}" placeholder="${ph}" rows="${rows}">${esc(value)}</textarea>` : `<input id="${name}" maxlength="${n}" placeholder="${ph}" value="${esc(value)}">`}</label>`;
+const val = (id) => $("#" + id).value.trim();
+const badge = (s) =>
+  `<span class="badge" style="color:${colors[s]};background:${colors[s]}11">${scenes[s]}</span>`;
+function avatar(i, size = 54) {
+  const female = [0, 2, 4].includes(i),
+    dark = [
+      "#3c2a35",
+      "#1b243d",
+      "#4a3040",
+      "#211f34",
+      "#402735",
+      "#382a26",
+      "#26375e",
+    ][i],
+    shirt = [
+      "#f98f72",
+      "#4155be",
+      "#fff5e6",
+      "#253452",
+      "#8657bf",
+      "#3a836f",
+      "#476bf3",
+    ][i],
+    bg = [
+      "#ffe1c8",
+      "#c9deff",
+      "#ffdbe4",
+      "#dce2ff",
+      "#e5d5ff",
+      "#cff2e8",
+      "#d4ecff",
+    ][i];
+  return `<svg class="portrait" width="${size}" height="${size}" viewBox="0 0 80 80" style="background:${bg};border-radius:50%;flex:none" aria-hidden="true"><g fill="${dark}">${female ? '<path d="M14 60c4-15-5-37 12-46 16-11 35 0 36 17 0 17 6 24 6 29q-27 10-54 0"/>' : ""}</g><path fill="${shirt}" d="M8 84c3-34 60-34 64 0"/><path fill="#ffbd93" d="M33 47v14q8 8 15-1V45"/><path fill="#e39272" d="M33 51v5q9 6 15-2v-5"/><g fill="#ffcfaa"><ellipse cx="23" cy="37" rx="5" ry="6"/><ellipse cx="57" cy="37" rx="5" ry="6"/><rect x="22" y="16" rx="18" width="36" height="39"/></g><path fill="${dark}" d="${female ? "M19 40C10 4 65-5 60 40Q50 33 45 21Q35 32 22 33Z" : i === 5 ? "M22 36c-12-13-2-16 0-20 20-15 40-1 38 13l-4 6-6-11-19 3-6-2Z" : "M21 39c-8-17-4-21 1-22 6-12 21-12 28-7 13 2 14 12 7 27l-4-14c-8 5-17 5-28 4Z"}"/><g fill="#2b2232"><ellipse cx="33" cy="36" rx="1.65" ry="2.1"/><ellipse cx="49" cy="36" rx="1.65" ry="2.1"/></g><g stroke="#46405a" fill="none" stroke-width="1.6" stroke-linecap="round"><path d="M37 45q4 4 8-1"/>${[1, 4, 6].includes(i) ? '<circle cx="32" cy="36" r="6.6"/><circle cx="50" cy="36" r="6.6"/><path d="M39 35h4M25 34l-4-2M56 34l3-2"/>' : ""}</g><path fill="#ffffffba" d="m29 60 11 6 12-6-12 13Z"/></svg>`;
+}
+let tip,
+  rec = null,
+  tab = 0,
+  filter = -1,
+  entryDraft = null,
+  onlySaved = false;
+function toast(msg) {
+  clearTimeout(tip);
+  $("#toast")?.remove();
+  let el = document.createElement("div");
+  el.id = "toast";
+  el.textContent = msg;
+  $(".screen").append(el);
+  tip = setTimeout(() => el.remove(), 2600);
+}
+function stopRec() {
+  if (rec) {
+    rec.onend = rec.onerror = rec.onresult = null;
+    rec.abort();
+    rec = null;
+  }
+}
+function closePanel() {
+  layer.innerHTML = "";
+  layer.className = "";
+}
+function sheet(html) {
+  layer.className = "open";
+  layer.innerHTML = `<button aria-label="关闭" class="scrim" onclick="closePanel()"></button><section class="sheet"><div class="handle"></div>${html}</section>`;
+}
+function render(html, sub = false) {
+  clearTimeout(tip);
+  document.querySelector("#toast")?.remove();
+  stopRec();
+  closePanel();
+  nav.hidden = sub;
+  view.innerHTML = html;
+  view.scrollTop = 0;
+  view.className = sub ? "sub" : "";
+  tabs(tab);
+}
+const blocked = (i) => data.blocked.includes(i);
+function allowed(i) {
+  const p = demo[i],
+    c = data.cards[p.s];
+  return (
+    !blocked(i) &&
+    (!c || (c.active && (c.hard === "不限" || p.trait === c.hard)))
+  );
+}
+function evidence(i) {
+  const p = demo[i],
+    c = data.cards[p.s];
+  return c && p.key.test(c.about + " " + c.more);
+}
+function results(s = -1) {
+  return [1, 0, 2, 4, 3, 5]
+    .filter((i) => allowed(i) && (s < 0 || demo[i].s === s))
+    .sort(
+      (a, b) =>
+        +!!evidence(b) - +!!evidence(a) ||
+        +!!data.cards[demo[b].s] - +!!data.cards[demo[a].s],
+    );
+}
+function person(i) {
+  const p = demo[i];
+  return `<div class="row">${avatar(i)}<div class="grow"><b class="name">${p.name}</b><small>${p.title} · ${p.city}</small></div>${badge(p.s)}</div>`;
+}
+function card(i) {
+  const p = demo[i],
+    c = data.cards[p.s];
+  return `<button class="card person" onclick="detail(${i})">${person(i)}<div class="taglist">${p.tags.map((t) => `<span>${t}</span>`).join("")}</div><div class="match">${icon("sparkles", 16)}<span>${evidence(i) ? "你的经历与对方期待有交集，看看双方的条件是否合适。" : p.offer}</span>${icon("chevron-right", 15)}</div></button>`;
+}
+function empty(t, action = "go(3)", btn = "管理需求") {
+  return `<div class="card blank">${icon("compass", 32, "#6584ef")}<p>${t}</p>${button(btn, action, "secondary")}</div>`;
+}
+function go(n) {
+  tab = n;
+  if (n === 0) home();
+  if (n === 1) discover();
+  if (n === 2) messages();
+  if (n === 3) profile();
+}
+function home() {
+  let choice = results(data.last)[0] ?? results()[0];
+  render(
+    topbar() +
+      hero() +
+      modes() +
+      `<div class="between"><h2>为你推荐</h2>${button("查看全部 " + icon("chevron-right", 14), "discover(-1)", "muted")}</div>` +
+      (choice == null
+        ? empty("当前没有符合条件的人。你可以检查已暂停的需求。")
+        : card(choice)),
+  );
+}
+function discover(s = filter, saved = false) {
+  tab = 1;
+  filter = s;
+  onlySaved = saved;
+  let ids = results(s).filter((i) => !saved || data.favorites.includes(i));
+  render(
+    title(
+      saved ? "我的收藏" : "发现",
+      button(
+        icon("bookmark", 21) + " " + (saved ? "全部" : "收藏"),
+        `discover(-1,${!saved})`,
+        "smallbtn",
+      ),
+    ) +
+      `<div class="filters">${["全部", ...scenes].map((x, i) => button(x, `discover(${i - 1},${saved})`, s === i - 1 ? "picked" : "")).join("")}</div>` +
+      `<div class="between"><small>${saved ? "已收藏" : s >= 0 && data.cards[s] ? "依据当前需求筛选" : "体验推荐 · 模拟资料"} · ${ids.length} 人</small>${button(icon("sliders-horizontal", 15) + " 调整需求", s < 0 ? "go(3)" : `begin(${s})`, "link")}</div>` +
+      (ids.length
+        ? ids.map(card).join("")
+        : empty(
+            saved
+              ? "还没有可显示的收藏。"
+              : "没有符合当前条件的人，已保留你的筛选条件。",
+            saved ? "discover(-1)" : "go(3)",
+            saved ? "查看全部" : "管理需求",
+          )),
+  );
+}
+function restore() {
+  tab === 1 ? discover(filter, onlySaved) : go(tab);
+}
+function favorite(i) {
+  data.favorites = data.favorites.includes(i)
+    ? data.favorites.filter((x) => x !== i)
+    : [...data.favorites, i];
+  save();
+  detail(i);
+}
+function detail(i) {
+  const p = demo[i],
+    c = data.cards[p.s],
+    saved = data.favorites.includes(i);
+  const good = evidence(i);
+  const what = c
+    ? `你希望「${esc(c.want)}」。${p.name}提供的条件包括${p.tags.join("、")}。${c.hard !== "不限" ? "符合你选定的必要条件。" : "具体方式可以进一步商量。"}`
+    : p.offer;
+  const why = c
+    ? `${p.name}的期待是「${p.need}」。${good ? "你写到「" + esc((c.about + " " + c.more).match(p.key)[0]) + "」，可以从这段经历聊起。" : "你还没有写到直接相关的经历或兴趣，需要彼此确认。"}`
+    : `${p.name}的期待是「${p.need}」。补全你的需求后，可以对照双方的期待。`;
+  render(
+    `<div class="between">${header("推荐详情", "restore()")}<div class="row">${button(icon("bookmark", 22), `favorite(${i})`, saved ? "fav active" : "")}${button(icon("ellipsis"), `options(${i})`, "menu")}</div></div>
+ <div class="card">${person(i)}<p>${p.offer}</p><small>演示人物 · ${p.tags.join(" / ")}</small></div>
+ <h2>${icon("sparkles", 21, "#476aff")} 双向匹配理由</h2>
+ <div class="card reasons"><b>对方能带给你什么</b><p>${what}</p><b>你能为对方带来什么</b><p>${why}</p><b>还需要确认</b><p>${p.gap}</p></div>
+ <div class="actions">${button(data.threads[i] ? (data.threads[i].pending ? "查看邀请" : "进入对话") : !c ? "完善需求，发起邀请" : "发出连接邀请", data.threads[i] ? `thread(${i})` : !c ? `begin(${p.s},false,${i})` : `invite(${i})`)}</div>`,
+    true,
+  );
+}
+
+const hardOpts = [
+  ["不限", "远程", "线下"],
+  ["不限", "远程", "线下"],
+  ["不限", "上海", "杭州"],
+];
+function begin(s, voice = false, target = null) {
+  const old = data.cards[s];
+  entryDraft = {
+    s,
+    target,
+    about: old?.about || "",
+    more: old?.more || "",
+    hard: old?.hard || "不限",
+    want: old?.want || "",
+    name: old?.name || (s === 2 ? "清风" : data.profile.name),
+    age: old?.age || false,
+  };
+  intro(voice);
+}
+function intro(voice = false) {
+  const s = entryDraft.s;
+  render(
+    header(scenes[s], "restore()") +
+      steps(1) +
+      `<h1>先说说你自己</h1><p class="muted">${["做过什么项目？你期待下一份工作是什么样的？", "擅长什么、想做什么项目？希望搭档补上哪一部分？", "你平时喜欢做什么？期待怎样的相处方式？"][s]}</p>
+ <div class="card inputcard"><textarea id="about" maxlength="380" rows="5" placeholder="${examples[s]}" oninput="entryDraft.about=this.value">${esc(entryDraft.about)}</textarea><div class="between">${button(icon("mic", 18) + " 语音输入", 'speech("about")', "link mic")}${button("带入示例", "useExample()", "smallbtn")}</div></div>
+ <div id="voiceTip" class="muted"></div>${s === 2 ? `<label class="adult"><input type="checkbox" id="adult" ${entryDraft.age ? "checked" : ""}>我已满 18 岁，使用独立昵称与资料</label>` : ""}
+ <div class="notice">${icon("lock-keyhole", 16)}<span>仅用于${scenes[s]}，不会出现在其他场景。演示使用本地规则整理，请勿填写敏感信息。</span></div>
+ ${button("下一步，整理信息 " + icon("arrow-right", 18), "ask()")}`,
+    true,
+  );
+  if (voice) speech("about");
+}
+const steps = (n) =>
+  `<div class="steps">${["介绍自己", "补充细节", "确认名片"].map((t, i) => `<span class="${i < n ? "done" : ""}">${i + 1} ${t}</span>`).join("")}</div>`;
+function useExample() {
+  entryDraft.about = $("#about").value = examples[entryDraft.s];
+  entryDraft.more = entryDraft.want = "";
+  entryDraft.hard = "不限";
+}
+function speech(id) {
+  const status = $("#voiceTip"),
+    b = $(".mic"),
+    t = $("#" + id);
+  if (rec) {
+    rec.stop();
+    return;
+  }
+  const Type = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!Type || !window.isSecureContext) {
+    status.textContent =
+      "这里不能直接打开麦克风。请点输入框，用手机键盘的听写键说话，或带入示例。";
+    t.focus();
+    return;
+  }
+  try {
+    let r = (rec = new Type());
+    r.lang = "zh-CN";
+    r.interimResults = true;
+    r.continuous = false;
+    let value = t.value;
+    b.innerHTML = icon("audio-lines", 18) + " 停止录音";
+    status.textContent = "正在听… 语音由浏览器的识别服务处理。";
+    r.onresult = (e) => {
+      t.value = (
+        value + Array.from(e.results, (a) => a[0].transcript).join("")
+      ).slice(0, t.maxLength);
+      t.dispatchEvent(new Event("input"));
+      status.textContent = "文字可手动修改。";
+    };
+    r.onerror = () =>
+      (status.textContent =
+        "没有识别到语音。请检查麦克风权限，或改用键盘听写。");
+    r.onend = () => {
+      rec = null;
+      b.innerHTML = icon("mic", 18) + " 语音输入";
+      if (status.textContent.startsWith("正在"))
+        status.textContent = "录音结束。";
+    };
+    r.start();
+  } catch {
+    rec = null;
+    status.textContent = "语音服务暂不可用，请使用文字输入。";
+  }
+}
+function ask() {
+  if (!val("about")) {
+    toast("先说两句，或带入一段示例");
+    return;
+  }
+  if (entryDraft.intro !== undefined) delete entryDraft.intro;
+  entryDraft.about = val("about");
+  let { s, about } = entryDraft;
+  if (s === 2 && !(entryDraft.age = $("#adult").checked))
+    return toast("请先确认成年，再开启此场景");
+  const intent = about.match(
+    /(?:希望|想找|想要|期待|寻找|想认识|想加入)[^。；！\n]+/u,
+  )?.[0];
+  if (!entryDraft.want) entryDraft.want = (intent || "").slice(0, 110);
+  if (!data.cards[s] && s !== 2) {
+    if (/只能远程|必须远程|只接受远程/.test(about)) entryDraft.hard = "远程";
+    if (/必须线下|只能线下/.test(about)) entryDraft.hard = "线下";
+  }
+  let question, example;
+  if (s === 0)
+    [question, example] = /用户|增长|运营/.test(about)
+      ? [
+          "哪一次增长结果是你亲自做出来的？",
+          "我独立运营过一个社群，获得了 100 位付费用户。",
+        ]
+      : [
+          "上个项目里，你独立交付过什么？",
+          "我独立做过一款从设计到上线的移动端产品。",
+        ];
+  if (s === 1)
+    [question, example] = /小时|每周|兼职|全职/.test(about)
+      ? [
+          "你已经说明了投入时间。合作头两周，你能交付什么？",
+          "我可以访谈 5 位用户，整理一份需求清单。",
+        ]
+      : [
+          "你每周能投入多少时间，愿意先试做多久？",
+          "每周可以投入 8 小时，先合作两周。",
+        ];
+  if (s === 2)
+    [question, example] = /徒步|运动|周末/.test(about)
+      ? [
+          "除了周末活动，你更喜欢怎样的联系节奏？",
+          "日常可以分享小事，也希望各自有独处时间。",
+        ]
+      : [
+          "你理想的周末是什么样的？",
+          "一起听音乐、做饭，也能轻松地各做各的事。",
+        ];
+  entryDraft.answer = example;
+  render(
+    header("补充细节", "intro()") +
+      steps(2) +
+      `<div class="bubble">${esc(about)}</div><div class="card">
+ <b class="active">${icon("sparkles", 18)} Connect 助手</b><p class="question">${question}</p>
+ <textarea id="more" maxlength="160" rows="3" oninput="entryDraft.more=this.value" placeholder="也可以稍后再补充">${esc(entryDraft.more)}</textarea>
+ <div class="between">${button(icon("mic", 17) + " 语音输入", 'speech("more")', "link mic")}${button("试用示例回答", `entryDraft.more=$('#more').value=entryDraft.answer`, "smallbtn")}</div></div><div id="voiceTip" class="muted"></div>
+ ${button("预览需求卡", "review()")}${button("先跳过", `entryDraft.more='';review()`, "quiet")}`,
+    true,
+  );
+}
+function review() {
+  const s = entryDraft.s;
+  const info = entryDraft.about
+    .split(/(?:我?想找|我?希望|我?期待|我?想认识|我?寻找)/)[0]
+    .replace(/[。 ，,]+$/, "");
+  if (entryDraft.intro === undefined)
+    entryDraft.intro = info || entryDraft.about;
+  render(
+    header("确认需求卡", "intro()") +
+      steps(3) +
+      `<div class="between"><h2>对方会看到这些</h2>${badge(s)}</div>
+ <div class="card form">${field("场景昵称", "nickname", entryDraft.name, "昵称", 0, 16)}${field(s === 2 ? "我的生活" : "我的经历与能力", "intro", entryDraft.intro, "和对方介绍一下自己", 3, 380)}
+ ${field(fields[s], "want", entryDraft.want, ["想找什么样的工作？", "希望谁来和你一起做？", "你期待的相处方式是什么？"][s], 2, 160)}
+ ${field("补充说明（可选）", "more", entryDraft.more, "投入时间、偏好或分工", 2, 160)}
+ <label class="field">${s === 2 ? "必要条件 · 对方城市" : "必要条件 · 协作方式"}</label><div class="filters">${hardOpts[s].map((k, j) => button(k, `hard(${j},this)`, entryDraft.hard === k ? "picked" : "")).join("")}</div></div>
+ ${s !== 2 && !data.profile.intro ? '<label class="adult"><input type="checkbox" id="syncProfile">将昵称和经历同时保存到通用主页</label>' : ""}<div class="notice">${icon("shield-check", 17)} 只向此场景的匹配对象展示。可随时暂停。</div>
+ ${button("确认并开启匹配", "publish()")}`,
+    true,
+  );
+}
+function hard(j, el) {
+  entryDraft.hard = hardOpts[entryDraft.s][j];
+  el.parentNode
+    .querySelectorAll("button")
+    .forEach((b) => b.classList.toggle("picked", el === b));
+}
+function publish() {
+  const s = entryDraft.s;
+  if (!val("nickname") || !val("intro") || !val("want"))
+    return toast("请补全昵称、自我介绍和期待");
+  const c = (data.cards[s] = {
+    name: val("nickname"),
+    about: val("intro"),
+    more: val("more"),
+    want: val("want"),
+    hard: entryDraft.hard,
+    active: true,
+    age: entryDraft.age,
+  });
+  if ($("#syncProfile")?.checked)
+    data.profile = { name: c.name, intro: c.about };
+  data.last = s;
+  save();
+  let t = entryDraft.target;
+  entryDraft = null;
+  if (t != null && allowed(t)) invite(t);
+  else {
+    discover(s);
+    toast("需求已开启，可以查看双向推荐了");
+  }
+}
+function invite(i) {
+  const p = demo[i],
+    c = data.cards[p.s];
+  if (!c?.active || !allowed(i)) return toast("请先确认双方条件");
+  const text = evidence(i)
+    ? p.ask
+    : `你好，我看到了你的介绍，想和你聊聊${p.gap}，方便吗？`;
+  render(
+    header("发出连接邀请", `detail(${i})`) +
+      person(i) +
+      `<div class="card"><b>对方将看到你的${scenes[p.s]}名片</b><p>${esc(c.name)} · ${esc(c.about)}</p><small>${esc(c.want)} ${esc(c.more)} · ${esc(c.hard)}</small></div>${field("开场白，可编辑", "note", text, "简单打个招呼", 4, 220)}<div class="notice">${icon("lock-keyhole", 16)} 对方同意后才能聊天。邀请仅在本机模拟。</div>${button("发送邀请", `sendInvite(${i})`)}`,
+    true,
+  );
+}
+function sendInvite(i) {
+  if (!val("note")) return toast("请写一句开场白");
+  data.threads[i] = {
+    pending: true,
+    log: [{ me: true, text: val("note") }],
+    result: "",
+  };
+  save();
+  tab = 2;
+  thread(i);
+}
+function messages() {
+  const all = Object.keys(data.threads)
+    .reverse()
+    .map(Number)
+    .filter((i) => !blocked(i));
+  render(
+    title("消息") +
+      `<small>连接邀请与对话 · 本机模拟</small>` +
+      (all.length
+        ? all
+            .map((i) => {
+              const p = demo[i],
+                t = data.threads[i];
+              return `<button class="card row" onclick="thread(${i})">${avatar(i)}<div class="grow"><div class="between"><b>${p.name}</b><small class="active">${t.pending ? "待接受" : t.result || scenes[p.s]}</small></div><div class="ellipsis muted">${esc(t.log.at(-1).text)}</div></div></button>`;
+            })
+            .join("")
+        : empty(
+            "还没有对话。去看看谁和你的期待刚好互补。",
+            "discover(-1)",
+            "发现推荐",
+          )),
+  );
+}
+function thread(i) {
+  const p = demo[i],
+    t = data.threads[i];
+  render(
+    `<div class="between">${header(p.name, "go(2)")}${button(icon("ellipsis"), `options(${i})`, "menu")}</div><div class="chatnote">${scenes[p.s]} · 模拟对话</div>
+ <div id="log">${t.log.map((m) => `<div class="line ${m.me ? "me" : ""}">${m.me ? "" : avatar(i, 34)}<div>${esc(m.text)}</div></div>`).join("")}</div>` +
+      (t.pending
+        ? `<div class="card blank"><b>邀请已发出，等待对方同意</b><p class="muted">仅供体验，可模拟对方接受邀请。</p>${button("模拟对方接受", `accept(${i})`)}${button("撤回邀请", `delete data.threads[${i}];save();go(2)`, "quiet")}</div>`
+        : `<div class="compose">${button(t.result ? "反馈 · " + t.result : "这次交流有帮助吗？", `feedback(${i})`, "link")}<form class="row" onsubmit="event.preventDefault();sendChat(${i})"><input id="chat" autocomplete="off" maxlength="380" placeholder="说点什么…"><button class="send" aria-label="发送消息">${icon("arrow-up")}</button></form></div>`),
+    true,
+  );
+  view.className = "sub thread";
+  $("#log").scrollTop = $("#log").scrollHeight;
+}
+function accept(i) {
+  let t = data.threads[i];
+  t.pending = false;
+  t.log.push({ me: false, text: demo[i].reply });
+  save();
+  thread(i);
+}
+function sendChat(i) {
+  let t = data.threads[i],
+    msg = val("chat");
+  if (!msg) return;
+  t.log.push(
+    { me: true, text: msg },
+    {
+      me: false,
+      text: [
+        "收到，谢谢你说得这么具体。你希望下一步怎么安排？",
+        "我们可以先在这里把彼此的期待聊清楚。",
+        "好，我记下了。",
+      ][(t.log.length / 2 - 1) % 3],
+    },
+  );
+  save();
+  thread(i);
+  $("#chat").focus();
+}
+function feedback(i) {
+  sheet(
+    `<h2>愿意继续交流吗？</h2><p class="muted">仅记录在你的设备上。</p>` +
+      ["愿意继续", "稍后再说", "不合适"]
+        .map((a, n) =>
+          button(
+            a,
+            `data.threads[${i}].result='${a}';save();thread(${i})`,
+            n ? "quiet" : "primary",
+          ),
+        )
+        .join(""),
+  );
+}
+function options(i) {
+  sheet(
+    `<h2>${demo[i].name}</h2><p class="muted">屏蔽后不再显示此人的推荐与消息。演示举报只记录在本机。</p>${button("屏蔽此人", `block(${i},false)`, "secondary")}${button("举报并屏蔽", `block(${i},true)`, "quiet danger")}${button("取消", "closePanel()", "quiet")}`,
+  );
+}
+function block(i, report) {
+  data.blocked.push(i);
+  if (report) data.reports.push(i);
+  save();
+  go(1);
+  toast(report ? "已在本机记录举报并屏蔽" : "已屏蔽，可在「我的」恢复");
+}
+
+function profile() {
+  const p = data.profile;
+  render(
+    title(
+      "我的",
+      button(icon("square-pen", 19) + " 编辑", "editProfile()", "smallbtn"),
+    ) +
+      `<div class="card"><div class="row">${avatar(6, 60)}<div class="grow"><h2>${esc(p.name)}</h2><small>通用个人主页</small></div></div><p>${esc(p.intro) || "写一段经历，方便生成可分享的个人名片。"}</p>${button(icon("eye", 17) + " 分享预览", "shareCard()", "secondary")}</div>
+ <div class="between"><h2>我的需求</h2><small>各场景独立可见</small></div>` +
+      scenes
+        .map((s, i) => {
+          const c = data.cards[i];
+          return `<div class="card mini"><div class="between">${button(icon(symbols[i], 21, colors[i]) + " " + s, `begin(${i})`, "strong")} ${c ? button(c.active ? "匹配中" : "已暂停", `toggle(${i})`, c.active ? "toggle on" : "toggle") : button("创建 " + icon("plus", 16), `begin(${i})`, "link")}</div>${c ? `<button class="between editrow" onclick="begin(${i})"><span class="ellipsis">${esc(c.want)}</span>${icon("pencil", 15)}</button>` : ""}</div>`;
+        })
+        .join("") +
+      `<div class="card mini">${button("收藏与推荐 " + icon("chevron-right", 17), "discover(-1,true)", "between editrow")}${button("屏蔽名单 · " + data.blocked.length + icon("chevron-right", 17), "blocklist()", "between editrow")}${button("重置演示数据 " + icon("rotate-ccw", 17), "resetDemo()", "between editrow")}</div><div class="chatnote">Connect 0.1 · 数据仅保存在当前浏览器</div>`,
+  );
+}
+function blocklist() {
+  sheet(
+    "<h2>已屏蔽</h2>" +
+      (data.blocked
+        .map((i) =>
+          button(
+            demo[i].name + " · 解除屏蔽",
+            `data.blocked=data.blocked.filter(n=>n!==${i});save();go(3)`,
+            "quiet",
+          ),
+        )
+        .join("") || "<p>还没有屏蔽任何人。</p>") +
+      button("完成", "closePanel()", "secondary"),
+  );
+}
+function toggle(i) {
+  const c = data.cards[i];
+  c.active = !c.active;
+  save();
+  profile();
+  toast(c.active ? "已恢复匹配" : "已暂停此场景的推荐");
+}
+function editProfile() {
+  render(
+    header("编辑个人主页", "go(3)") +
+      `<div class="notice">修改你的通用名片，不会覆盖各场景单独确认的资料。</div>` +
+      field("昵称", "name", data.profile.name, "怎么称呼你？", 0, 16) +
+      field("个人简介", "bio", data.profile.intro, "你擅长什么？", 6, 380) +
+      button("保存主页", "saveProfile()"),
+    true,
+  );
+}
+function saveProfile() {
+  if (!val("name")) return toast("请填写昵称");
+  data.profile = { name: val("name"), intro: val("bio") };
+  save();
+  go(3);
+}
+function shareCard() {
+  const p = data.profile;
+  render(
+    header("分享预览", "go(3)") +
+      `<div class="card blank">${avatar(6, 85)}<h2>${esc(p.name)}</h2><p>${esc(p.intro) || "还没有个人简介"}</p><small>Connect · 个人名片</small></div><div class="notice">${icon("shield-check", 20)}只复制上方文字，不包含其他场景的需求。复制后无法收回，请检查内容。</div>` +
+      button("复制名片文字", "copyCard()") +
+      button("编辑主页", "editProfile()", "quiet"),
+    true,
+  );
+}
+async function copyCard() {
+  let str = data.profile.name + "\n" + data.profile.intro;
+  try {
+    if (navigator.clipboard) await navigator.clipboard.writeText(str);
+    else {
+      const t = document.createElement("textarea");
+      view.appendChild(t);
+      t.value = str;
+      t.select();
+      const ok = document.execCommand("copy");
+      t.remove();
+      if (!ok) throw Error();
+    }
+    toast("已复制名片文字");
+  } catch {
+    sheet(
+      field("长按复制文字", "copy", str, "", 4, 450) +
+        button("关闭", "closePanel()", "secondary"),
+    );
+  }
+}
+function resetDemo() {
+  sheet(
+    "<h2>重新体验 Connect？</h2><p>这会清除本浏览器内的演示名片、需求、收藏与聊天记录。</p>" +
+      button("确认重置", "data=initial();save();filter=-1;go(0)") +
+      button("保留记录", "closePanel()", "quiet"),
+  );
+}
+$("#reset").onclick = resetDemo;
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") {
+    if (layer.className) closePanel();
+    else $(".title button")?.click();
+  }
+});
+go(0);
+</script></body></html>
+
+<!--
+ISC License
+
+Copyright (c) 2026 Lucide Icons and Contributors
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+—-
+
+The following Lucide icons are derived from the Feather project:
+
+airplay, alert-circle, alert-octagon, alert-triangle, aperture, arrow-down-circle, arrow-down-left, arrow-down-right, arrow-down, arrow-left-circle, arrow-left, arrow-right-circle, arrow-right, arrow-up-circle, arrow-up-left, arrow-up-right, arrow-up, at-sign, calendar, cast, check, chevron-down, chevron-left, chevron-right, chevron-up, chevrons-down, chevrons-left, chevrons-right, chevrons-up, circle, clipboard, clock, code, columns, command, compass, corner-down-left, corner-down-right, corner-left-down, corner-left-up, corner-right-down, corner-right-up, corner-up-left, corner-up-right, crosshair, database, divide-circle, divide-square, dollar-sign, download, external-link, feather, frown, hash, headphones, help-circle, info, italic, key, layout, life-buoy, link-2, link, loader, lock, log-in, log-out, maximize, meh, minimize, minimize-2, minus-circle, minus-square, minus, monitor, moon, more-horizontal, more-vertical, move, music, navigation-2, navigation, octagon, pause-circle, percent, plus-circle, plus-square, plus, power, radio, rss, search, server, share, shopping-bag, sidebar, smartphone, smile, square, table-2, tablet, target, terminal, trash-2, trash, triangle, tv, type, upload, x-circle, x-octagon, x-square, x, zoom-in, zoom-out
+
+The MIT License (MIT) (for the icons listed above)
+
+Copyright (c) 2013-present Cole Bemis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+-->

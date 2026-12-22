@@ -1,0 +1,24 @@
+{
+  "name": "connect-mobile-demo",
+  "version": "0.1.0",
+  "description": "Connect 双向匹配 App",
+  "private": true,
+  "scripts": {
+    "start": "node preview.cjs",
+    "sync": "npm run build && cap sync",
+    "ios": "cap open ios",
+    "android": "cap open android",
+    "phone": "node phone.cjs",
+    "build": "node release.cjs"
+  },
+  "dependencies": {
+    "@capacitor/android": "^8.7.1",
+    "@capacitor/cli": "^8.7.1",
+    "@capacitor/core": "^8.7.1",
+    "@capacitor/ios": "^8.7.1"
+  },
+  "devDependencies": {
+    "prettier": "^3.10.3",
+    "qrcode": "^1.5.4"
+  }
+}

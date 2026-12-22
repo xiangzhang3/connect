@@ -1,0 +1,9 @@
+{
+  "appId": "app.connect.twoway",
+  "appName": "Connect",
+  "webDir": "dist",
+  "backgroundColor": "#f6f7fb",
+  "ios": {
+    "contentInset": "never"
+  }
+}

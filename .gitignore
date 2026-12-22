@@ -1,0 +1,15 @@
+node_modules/
+.DS_Store
+.playwright-cli/
+output/
+.android/
+app-shell/desktop.js
+dist/
+
+archive/
+Connect-domains.*
+.env
+.env.*
+*.p12
+*.jks
+*.keystore
